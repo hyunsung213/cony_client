@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-const ACCESS_PASSWORD = "james213!"; // ✅ 여기에 관리용 비밀번호 설정
+// 관리용 비밀번호는 코드에 두지 않는다. 이전에 하드코딩했던 값은 주석 처리 후 값을 지웠다(git 기록에는 남아 있으니 비밀번호를 바꿔야 한다).
+// const ACCESS_PASSWORD = "(삭제됨)";
+// 비밀번호는 환경 변수 NEXT_PUBLIC_ACCESS_PASSWORD 로 주입한다. 값이 비어 있으면 아무도 들어올 수 없다.
+const ACCESS_PASSWORD = process.env.NEXT_PUBLIC_ACCESS_PASSWORD ?? "";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -26,7 +29,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input === ACCESS_PASSWORD) {
+    if (ACCESS_PASSWORD && input === ACCESS_PASSWORD) {
       setAuthorized(true);
       sessionStorage.setItem("authorized", "true");
     } else {
